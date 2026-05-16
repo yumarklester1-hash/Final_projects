@@ -98,6 +98,7 @@ function App() {
 
     const handleEditTask = (task) => {
         setEditingTask(task);
+
         setTaskForm({
             student_id: task.student.id,
             category_id: task.category.id,
@@ -105,9 +106,12 @@ function App() {
             description: task.description || '',
             status: task.status,
             priority: task.priority,
-            due_date: task.due_date,
+
+            due_date: task.due_date.split('T')[0],
+
             id: task.id,
         });
+
         setError('');
     };
 
